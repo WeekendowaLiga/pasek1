@@ -1,5 +1,11 @@
 <!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8"><title>Generator paska LAP</title>
+<html lang="pl"><head><meta charset="utf-8"><title>Generator paska LAP | Weekendowa Liga F1</title>
+<meta name="description" content="Przygotuj pasek okrążenia, Safety Car lub VSC do transmisji Weekendowej Ligi F1.">
+<meta property="og:title" content="Generator paska LAP | Weekendowa Liga F1">
+<meta property="og:description" content="Przygotuj pasek okrążenia, Safety Car lub VSC do transmisji Weekendowej Ligi F1.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080808">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 <style>
@@ -26,9 +32,104 @@ small{opacity:.65;font-size:12px}
 .auth-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
 .auth-overlay.open{display:flex}.auth-card{width:min(440px,100%);background:var(--card);color:var(--fg);border-top:8px solid #d90000;border-radius:12px;padding:26px;box-shadow:0 30px 80px #0008}.auth-card h2{margin:0 0 18px;text-align:center;letter-spacing:2px}.auth-card .form-group{margin-bottom:10px}.auth-card .auth-error{min-height:18px;color:#e10600;font-size:12px;margin:8px 0}.auth-card .auth-buttons{display:flex;gap:10px}.auth-card .auth-buttons>*{flex:1}
 @media(max-width:620px){.authbar{padding:8px 10px}.authbar-title{font-size:14px}.auth-status{display:none}.wrap{padding:12px}.auth-btn{padding:7px 9px}}
-</style></head><body>
+</style><style>
+:root{--ink:#080808;--carbon:#121214;--track:#1c1c1f;--line:#29292d;--race:#ff1801;--hot:#ff174e;--crimson:#e80032;--paper:#f2f2f2}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button,input,select,textarea{accent-color:var(--crimson);touch-action:manipulation}
+button,.nav-item{transition:background-color .16s,color .16s,box-shadow .16s}
+button:active:not(:disabled){translate:0 1px}
+@keyframes gridIn{from{opacity:.25;translate:0 6px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.panel,.view,.page-view.active,.table-card{animation:gridIn .24s ease-out}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+body{background:var(--ink);color:white;min-height:100svh;--card:var(--carbon);--fg:white;--bd:#39393e}
+body .authbar,.studio{display:flex;align-items:center;justify-content:space-between;background:var(--carbon);color:white;padding:16px 4vw;border-top:4px solid var(--race);border-bottom:1px solid var(--line)}
+body h1.authbar-title{font:italic 700 clamp(19px,3vw,34px)/1.1 'Titillium Web',sans-serif;letter-spacing:-.03em;margin:0;text-transform:uppercase}
+.authbar-title:before{content:'WL F1   /   STUDIO';display:block;font:700 11px/2 Arial;letter-spacing:.18em;color:#ff526b}
+body .wrap{padding:clamp(12px,3vw,40px);gap:clamp(16px,3vw,42px);max-width:1320px}
+body .panel,body .auth-card{background:var(--carbon);color:white;border:1px solid var(--line);border-radius:2px 16px 2px 2px;padding:20px;box-sizing:border-box;min-width:0}
+.panel:before,.view:before{display:block;font:700 12px Arial;letter-spacing:.13em;border-left:4px solid var(--race);padding-left:10px;margin-bottom:12px}
+.panel:before{content:'USTAWIENIA'}
+.view:before{content:'PODGLĄD  /  1920 × 1080';margin:12px 0 20px}
+body .panel label{color:#d7d7dd;font-size:14px}
+body .panel :is(input:not([type=checkbox],[type=range]),select,textarea),body .auth-card input{background:#1c1c1f;color:white;border:1px solid #44444a;border-radius:4px;box-sizing:border-box;max-width:100%;font-size:16px;min-height:40px;color-scheme:dark}
+body .panel .row>div{min-width:0}
+body .panel button,body .auth-card button{background:#29292d;color:white;border:0;border-radius:3px;min-height:44px}
+body button.main,body .panel button.main{background:var(--race);color:black;font-weight:700}
+body .panel #play{background:white;color:black}
+body .panel button:hover:not(:disabled){background:var(--hot);color:black}
+body .view canvas{border-radius:2px;margin:auto;outline:1px solid #39393e;background:repeating-conic-gradient(#29292d 0 25%,#202023 0 50%) 0 0/24px 24px}
+@media(min-width:950px){.view{position:sticky;top:18px;align-self:flex-start}}
+@media(max-width:900px){body .panel,body .view{flex:1 1 100%;max-width:100%}body .wrap{box-sizing:border-box;width:100%}}
+</style>
+<style>
+:root{--f1-red:#ff1801;--f1-dark:#121214;--f1-black:#080808;--f1-bg:#f2f2f2}
+body:not(.splash-locked):has(.f1-header){background:#f2f2f2!important}
+body .f1-header,body .f1-nav{background:#080808!important}
+body .f1-nav .nav-item{border-radius:0;letter-spacing:.045em;font-weight:600;position:relative}
+body .f1-nav .nav-item:focus-visible{outline-offset:-3px}
+body .f1-nav .nav-item.active{color:#fff!important;background:#1c1c1f!important}
+body .f1-header .f1-title{line-height:.96;font-weight:800}
+body .f1-hero{position:relative;isolation:isolate;background-color:#121214}
+body .f1-hero .timer-val{font-weight:700;letter-spacing:-.04em}
+body .timer-label{letter-spacing:.12em}
+body .f1-card-title,body .table-card-header{font-style:italic;line-height:1.15;text-transform:uppercase}
+body .f1-card,body .table-card,body .search-card,body .regulamin-content{border-radius:0 15px 0 0;box-shadow:none}
+body .f1-table thead th{font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+body .f1-table td.col-pts{font-weight:800;font-variant-numeric:tabular-nums}
+body .f1-table tbody tr{transition:background-color .15s,box-shadow .15s}
+body .f1-table tbody tr:hover{background-color:#fff1f3}
+body .f1-table tbody td{border-bottom-color:#dddde1}
+body .f1-table tbody tr:last-child td{border-bottom:0}
+body .f1-table td.desc-cell{line-height:1.5}
+body :is(.cat-chip,.pts-chip,.pen-chip){border-radius:2px 6px 2px 2px;font-variant-numeric:tabular-nums}
+body .search-card{border-left:4px solid var(--crimson)}
+body .search-card input{min-width:0}
+body .modal-card,body .auth-card,body .pd-dialog,body .pd-card,body .album-card,body .calendar-card,body .team-profile-card,body .media-entry-card{border-radius:2px 16px 2px 2px;box-shadow:none}
+body .calendar-card .calendar-gp-name,body .album-card .album-name{font-style:italic;letter-spacing:-.02em}
+body .calendar-card-bg,body .album-card-img,body .tpc-car{transition:scale .35s cubic-bezier(.16,1,.3,1)}
+body .album-card,body .calendar-card{overflow:hidden}
+body .pd-card--main{border-bottom:3px solid var(--race)}
+body .pd-dialog article{line-height:1.6}
+body .race-tab-btn.active,body .split-btn.active{background:#e80032;color:white}
+body .regulamin-content{line-height:1.65}
+body .regulamin-content :is(img,video,iframe){max-width:100%}
+body .regulamin-content h2{border-left:4px solid #ff1801;padding-inline-start:12px}
+body .admin-sidebar :is(input,textarea,select){border-radius:3px}
+body #splash-screen .splash-countdown-card{border-radius:0 12px 0 0!important;box-shadow:none!important}
+body #splash-screen .splash-cta{cursor:pointer;transition:background-color .18s,color .18s}
+body .panel .row input{max-width:100%}
+body .panel :is(input,select,textarea):focus{border-color:#ff526b!important}
+body .panel button:disabled{opacity:.55;cursor:progress}
+body .panel #info{color:#dddde1;overflow-wrap:anywhere;min-height:1.5em}
+body .view{min-width:0}
+body .panel textarea{line-height:1.45;resize:vertical}
+body .panel button{font-size:15px;letter-spacing:.015em}
+body .panel button.main{font-weight:700}
+body .panel #mov{background:#e80032;color:white}
+body .panel #mov:hover:not(:disabled){background:white;color:#080808}
+body .view canvas{max-height:calc(100svh - 126px);object-fit:contain;width:auto;max-width:100%;height:auto}
+body .panel,.view{align-self:flex-start}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .calendar-card:hover .calendar-card-bg,.album-card:hover .album-card-img{scale:1.035}
+ .team-profile-card:hover .tpc-car{scale:1.025}
+}
+@media(max-width:640px){
+ body .panel{padding:16px}
+ body .panel .row{flex-wrap:wrap}
+ body .panel .row>div{flex-basis:110px}
+ body .authbar{gap:8px;flex-wrap:wrap}
+ body .search-bar,body .table-wrap{box-sizing:border-box;max-width:100%}
+ body .search-card{flex-wrap:wrap}
+ body .f1-nav .nav-item{min-height:40px;box-sizing:border-box}
+ body :is(.btn-action,.btn-quick,.auth-btn){min-height:40px}
+ body .table-card{overflow-x:auto}
+}
+
+</style>
+</head><body>
 <div class="authbar">
- <div class="authbar-title">Generator paska LAP</div>
+ <h1 class="authbar-title">Pasek LAP</h1>
  <div class="authbar-actions">
   <span class="auth-status" id="authStatus">Niezalogowany</span>
   <button class="auth-btn login" id="loginBtn" type="button">🔒 Zaloguj</button>
@@ -49,15 +150,15 @@ small{opacity:.65;font-size:12px}
 </div>
 <div class="wrap">
  <div class="panel">
-  <div><label>Tryb</label><select id="mode"><option value="lap">Okrążenie (LAP)</option><option value="sc">SC – Safety Car (żółty)</option><option value="vsc">VSC – Virtual Safety Car (żółty)</option><option value="gf">GREEN FLAG (zielony)</option></select></div>
-  <div><label>Napis w kolorowym bloku (tryb LAP)</label><input id="lap" value="LAP 1"></div>
-  <div><label>Podtytuł</label><input id="sub" value="SAO PAULO GP"></div>
+  <div><label for="mode">Tryb</label><select id="mode"><option value="lap">Okrążenie (LAP)</option><option value="sc">SC – Safety Car (żółty)</option><option value="vsc">VSC – Virtual Safety Car (żółty)</option><option value="gf">GREEN FLAG (zielony)</option></select></div>
+  <div><label for="lap">Napis w kolorowym bloku (tryb LAP)</label><input id="lap" value="LAP 1"></div>
+  <div><label for="sub">Podtytuł</label><input id="sub" value="SAO PAULO GP"></div>
   <div class="row">
-   <div><label>Kolor</label><input type="color" id="col" value="#e10600"></div>
-   <div><label>Pozycja</label><select id="pos"><option value="bottom">Dół</option><option value="top">Góra</option></select></div>
+   <div><label for="col">Kolor</label><input type="color" id="col" value="#e10600"></div>
+   <div><label for="pos">Pozycja</label><select id="pos"><option value="bottom">Dół</option><option value="top">Góra</option></select></div>
   </div>
-  <div><label>Czas wyświetlania: <span id="holdv">0:04</span> (maks. 10 min)</label><input type="range" id="hold" min="1" max="600" step="1" value="4"></div>
-  <div><label>Czas (mm:ss), np. 05:23</label><input type="text" id="ht" value="00:04" inputmode="numeric" placeholder="05:23" maxlength="5"></div>
+  <div><label for="hold">Czas wyświetlania: <span id="holdv">0:04</span> (maks. 10 min)</label><input type="range" id="hold" min="1" max="600" step="1" value="4"></div>
+  <div><label for="ht">Czas (mm:ss), np. 05:23</label><input type="text" id="ht" value="00:04" inputmode="numeric" placeholder="05:23" maxlength="5"></div>
   <label><input type="checkbox" id="logoOn" checked> Pokaż logo ligi</label>
   <div class="admin-only admin-setting" id="leagueTextAdmin">
    <label><input type="checkbox" id="leagueTextOn" checked> Pokaż napis „WEEKENDOWA LIGA F1”</label>
@@ -65,9 +166,9 @@ small{opacity:.65;font-size:12px}
   </div>
   <button class="main" id="play">▶ Odtwórz animację</button>
   <button class="main" id="mov">Pobierz (.mov, bez tła)</button>
-  <small id="info">Zapisuje film .mov z przezroczystym tłem (kodek PNG z kanałem alfa). Renderuje się szybciej niż w czasie rzeczywistym.</small>
+  <small role="status" id="info">Zapisuje film .mov z przezroczystym tłem (kodek PNG z kanałem alfa). Renderuje się szybciej niż w czasie rzeczywistym.</small>
  </div>
- <div class="view"><canvas id="c" width="1920" height="1080"></canvas></div>
+ <div class="view"><canvas aria-label="Podgląd animacji" id="c" width="1920" height="1080"></canvas></div>
 </div>
 <script>
 const F="'Titillium Web',Arial,sans-serif",$=id=>document.getElementById(id),cv=$("c"),ctx=cv.getContext("2d");
@@ -125,7 +226,7 @@ $("ht").addEventListener("input",()=>{const m=$("ht").value.trim().match(/^(\d{1
 $("ht").addEventListener("blur",()=>draw());
 $("mode").addEventListener("change",()=>{$("hold").value=$("mode").value==="lap"?4:60;draw()});
 $("play").onclick=()=>play();
-function save(b,n){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove()}
+function save(b,n){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 function makeMov(fr,w,h,fps){
  const u32=n=>[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255],u16=n=>[(n>>8)&255,n&255],str=s=>[...s].map(c=>c.charCodeAt(0)),z=k=>new Array(k).fill(0);
  const box=(t,...p)=>{const b=p.flat();return [...u32(b.length+8),...str(t),...b]};
@@ -147,18 +248,26 @@ function makeMov(fr,w,h,fps){
 }
 
 $("mov").onclick=async()=>{
+ if($("mov").disabled)return;
+ const controls=[...document.querySelectorAll(".panel :is(input,textarea,button,select):enabled")];
+ controls.forEach(el=>el.disabled=true);
+ try{
+ await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,2000))]);
  cancelAnimationFrame(raf);draw();
  const fps=30,n=Math.ceil(total*fps),fr=[];
  let last=null;for(let i=0;i<=n;i++){const t=i/fps,hd=t>=1&&t<tExit;if(hd&&last){fr.push(last);continue}draw(t);const b=await new Promise(r=>cv.toBlob(r));const buf=await b.arrayBuffer();fr.push(buf);last=hd?buf:null;$("info").textContent="Renderowanie: "+i+"/"+n;await new Promise(r=>setTimeout(r))}
  draw();
  save(makeMov(fr,cv.width,cv.height,fps),"lap-bez-tla.mov");$("info").textContent="Zapisano film z przezroczystym tłem (.mov).";
+ }catch(error){
+ $("info").textContent="Eksport nie powiódł się. Sprawdź dostępne miejsce i spróbuj ponownie.";
+ }finally{controls.forEach(el=>el.disabled=false);draw()}
 };
 draw();
 if(document.fonts)document.fonts.load("italic 700 40px 'Titillium Web'").then(S).catch(()=>{});
 
-const savedLeagueText=localStorage.getItem("lapLeagueTextOn");
+let savedLeagueText=null;try{savedLeagueText=localStorage.getItem("lapLeagueTextOn")}catch{}
 if(savedLeagueText!==null){$("leagueTextOn").checked=savedLeagueText==="1";draw();}
-$("leagueTextOn").addEventListener("change",()=>localStorage.setItem("lapLeagueTextOn",$("leagueTextOn").checked?"1":"0"));
+$("leagueTextOn").addEventListener("change",()=>{try{localStorage.setItem("lapLeagueTextOn",$("leagueTextOn").checked?"1":"0")}catch{}});
 
 window.setGeneratorAuthState=(user)=>{
  const logged=!!user;
